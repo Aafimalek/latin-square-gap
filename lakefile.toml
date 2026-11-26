@@ -1,0 +1,15 @@
+name = "LatinGap"
+defaultTargets = ["LatinGap", "Palomar"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "LatinGap"
+globs = ["LatinGap"]
+
+[[lean_lib]]
+name = "Palomar"
+globs = ["Palomar.+"]

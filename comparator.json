@@ -1,0 +1,10 @@
+{
+  "challenge_module": "Palomar.Challenge",
+  "solution_module": "Palomar.Solution",
+  "theorem_names": [
+    "LatinGap.no_plus_one",
+    "LatinGap.classify_plus_two",
+    "LatinGap.plus_two_of_full_blocks"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

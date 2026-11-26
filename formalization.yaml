@@ -1,0 +1,146 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The first sizes above the bound for maximal orthogonal partial Latin squares"
+  description: >-
+    A pair of orthogonal partial Latin squares of order n fills the same cells in two grids so
+    that both are partial Latin squares and the ordered symbol pairs are distinct; the pair is
+    maximal when no further cell can be filled. For order n = 3s, a maximal pair has at least
+    3s^2 filled cells (Donovan, Grannell and Yazici). This project proves in Lean 4 that, for
+    s >= 2, no maximal pair of order 3s has exactly 3s^2 + 1 filled cells; that for s >= 3
+    every maximal pair with 3s^2 + 2 filled cells splits into three full frequency blocks, with
+    label frequencies s - 1, s and s + 1 and every filled cell inside one block; and,
+    conversely, that three such blocks always form a maximal pair with 3s^2 + 2 filled cells.
+    Pairs are encoded as sets of words in (Fin n)^4 (row, column and the two symbols) in which
+    two distinct words share at most one coordinate value.
+  authors:
+    - "Aafi Khan Malek"
+  responsible_maintainers:
+    - "Aafi Khan Malek"
+  license: "MIT"
+
+sources:
+  - title: "The first sizes above the Latin-square bound (research note accompanying this formalization)"
+    authors:
+      - "Aafi Khan Malek"
+    id: "https://github.com/Aafimalek/novel-discoveries/blob/main/orthogonal-latin-square-gap/paper/orthogonal-latin-square-gap.pdf"
+    type: "original-proof"
+    relationship: "other"
+    note: "First presentation of the results and their proofs. Not refereed."
+    author_endorsement: "participated"
+  - title: "On maximal orthogonal partial Latin squares and minimal codes with specified length, minimum distance and covering radius"
+    authors:
+      - "D. M. Donovan"
+      - "M. J. Grannell"
+      - "E. Ş. Yazıcı"
+    id: "Des. Codes Cryptogr. 93 (2025), 5099-5113"
+    type: "paper"
+    relationship: "background"
+    location: "Table 1"
+    note: "Source of the problem; its Table 1 lists the orders whose minimum was unresolved."
+  - title: "On the minimum number of entries in a pair of maximal orthogonal partial Latin squares"
+    authors:
+      - "D. M. Donovan"
+      - "M. Grannell"
+      - "E. Ş. Yazıcı"
+    id: "arXiv:2602.09908"
+    type: "paper"
+    relationship: "other"
+    note: >-
+      Gives the lower bound 3s^2 for order 3s. The proof uses their matching inequality and
+      three-coordinate decomposition lemma; the Lean development proves the versions it uses.
+  - title: "On the minimum number of entries in a set of maximal mutually orthogonal partial Latin squares"
+    authors:
+      - "D. M. Donovan"
+      - "M. J. Grannell"
+      - "E. Ş. Yazıcı"
+    id: "arXiv:2611.13961"
+    type: "paper"
+    relationship: "background"
+    note: "Classifies the minimum (3s^2) pairs for large orders; it does not treat 3s^2 + 1 or 3s^2 + 2."
+  - title: "An improved lower bound for maximal partial Room squares"
+    authors:
+      - "P. Horak"
+      - "D. Kim"
+    id: "arXiv:2611.07117"
+    type: "paper"
+    location: "Section 1"
+    relationship: "background"
+    note: "Mentions a manuscript in preparation by Horák, Meszka and Rosa on the spectrum of attainable sizes."
+
+related_formalizations: []
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05B15"
+
+status:
+  scope: "Complete for the stated theorems."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "LatinGap.no_plus_one"
+      file: "LatinGap.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LatinGap.classify_plus_two"
+      file: "LatinGap.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LatinGap.plus_two_of_full_blocks"
+      file: "LatinGap.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "AI coding agents (Claude Code and OpenAI Codex)"
+      tool_setup: "Lean 4.36 and Mathlib v4.36.0; the author directed the work."
+      prompting_notes: >-
+        The agents found the proofs, wrote the Lean development, the note and the witness
+        checker. The exact model used in each session was not recorded.
+  notes: "Every proof is checked by the Lean kernel; Comparator checks the Challenge statements."
+
+fidelity:
+  divergences: >-
+    A pair of orthogonal partial Latin squares of order n is encoded as a design: a finite set
+    of words w : Fin 4 -> Fin n (row, column, first symbol, second symbol). Linear says two
+    distinct words agree in at most one coordinate, which is exactly the Latin and orthogonality
+    conditions; Saturated says every potential word agrees with some existing word in two
+    coordinates, which is maximality. The number of filled cells is the number of words.
+
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: >-
+    Proofs are checked by the Lean kernel and by Comparator against the Challenge statement.
+    The finite examples in the note are checked by a separate witness script.
+
+alignment:
+  namespace: "LatinGap"
+  statements:
+    - source: "Note, exclusion of 3s^2 + 1"
+      lean: "LatinGap.no_plus_one"
+      module: "Palomar.Challenge"
+      status: "proved"
+    - source: "Note, classification at 3s^2 + 2"
+      lean: "LatinGap.classify_plus_two"
+      module: "Palomar.Challenge"
+      status: "proved"
+    - source: "Note, converse construction at 3s^2 + 2"
+      lean: "LatinGap.plus_two_of_full_blocks"
+      module: "Palomar.Challenge"
+      status: "proved"
+
+acknowledgements: "Built on Mathlib."
